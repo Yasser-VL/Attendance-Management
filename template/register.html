@@ -5,101 +5,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up</title>
-
-  <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
-  <!-- icheck bootstrap -->
-  <link rel="stylesheet" href="../../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="{% static 'css/icheck-bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/adminlte.min.css' %}">
 </head>
 <body class="hold-transition register-page" style="background-color:rgb(0, 155, 119);">
 <div class="register-box">
-  <div class="register-logo">
-    <a href="../../index2.html"><b>Sign up</b></a>
-  </div>
-
+  <div class="register-logo"><b>NTIC</b> Présence</div>
   <div class="card">
     <div class="card-body register-card-body">
-      <p class="login-box-msg">Register a new membership</p>
-
-      <form  method="POST">
+      <p class="login-box-msg">Create an account</p>
+      <form method="POST">
         {% csrf_token %}
-        <div class="input-group mb-3">
-          <label for="username">username</label>
-               {{form.username}}
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-user"></span>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="id_username">Username</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
         </div>
-        <div class="input-group mb-3">
-          <label for="email">email</label>
-          {{form.email}}
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-envelope"></span>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="id_email">Email</label>
+          {{ form.email }}
+          {% for error in form.email.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
         </div>
-        <div class="input-group mb-3">
-          <label for="password1">password</label>
-          {{form.password1}}
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock"></span>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="id_password1">Password</label>
+          {{ form.password1 }}
+          {% for error in form.password1.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
         </div>
-        <div class="input-group mb-3">
-          <label for="password2">confirm password</label>
-          {{form.password2}}
-          <div class="input-group-append">
-            <div class="input-group-text">
-              <span class="fas fa-lock"></span>
-            </div>
-          </div>
+        <div class="form-group">
+          <label for="id_password2">Confirm password</label>
+          {{ form.password2 }}
+          {% for error in form.password2.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
         </div>
-        <div class="row">
-          <div class="col-8">
-            <div class="icheck-primary">
-              <input type="checkbox" id="agreeTerms" name="terms" value="agree">
-              <label for="agreeTerms">
-               I agree to the <a href="#">terms</a>
-              </label>
-            </div>
-          </div>
-          <!-- /.col -->
-          <div class="col-4">
-            <button type="submit" class="btn btn-primary btn-block">Register</button>
-          </div>
-          <!-- /.col -->
-        </div>
+        {% for error in form.non_field_errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
       </form>
-
-      <div class="social-auth-links text-center">
-        <p>- OR -</p>
-        <a href="#" class="btn btn-block btn-danger">
-          <i class="fab fa-google-plus mr-2"></i>
-          Sign up using Google+
-        </a>
-      </div>
-
-      <a href="login.html" class="text-center">I already have an account !</a>
+      <p class="mt-3 mb-0">An administrator assigns your role (student, teacher or head of department) after registration.</p>
+      <a href="{% url 'login_view' %}" class="text-center">I already have an account</a>
     </div>
-    <!-- /.form-box -->
-  </div><!-- /.card -->
+  </div>
 </div>
-<!-- /.register-box -->
-
-<!-- jQuery -->
-<script src="../../plugins/jquery/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- AdminLTE App -->
-<script src="../../dist/js/adminlte.min.js"></script>
 </body>
 </html>

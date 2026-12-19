@@ -41,30 +41,13 @@ class SignUpForm(UserCreationForm):
             }
         )
     )
-    email = forms.CharField(
-        widget=forms.TextInput(
+    email = forms.EmailField(
+        widget=forms.EmailInput(
             attrs={
                 "class": "form-control"
             }
         )
     )
-    grade = forms.CharField(
-        widget=forms.Select(
-            attrs={
-                "class": "form-control"
-            },
-            choices=[
-             ('MBB', 'MBB'),
-        ('Professor', 'Professor'),
-        ('doctor', 'doctor'),
-        ('MBA', 'MBA'),
-       
-    ]
-        )
-    )
-   
     class Meta:
         model = User
-        fields = ('username', 'email', 'password1', 'password2', 'is_teacher', 'is_student','is_headdep','grade' )
-       
-       
+        fields = ('username', 'email', 'password1', 'password2')
