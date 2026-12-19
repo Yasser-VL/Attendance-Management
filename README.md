@@ -21,8 +21,8 @@ Python · Django · Django REST Framework · MySQL · Jazzmin · AdminLTE
 Prerequisites: Python 3.10+. MySQL is optional; SQLite works out of the box for local development.
 
 ```bash
-git clone https://github.com/Yasser-VL/Ntic-Present.git
-cd Ntic-Present
+git clone https://github.com/Yasser-VL/attendance-management-system.git
+cd attendance-management-system
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
